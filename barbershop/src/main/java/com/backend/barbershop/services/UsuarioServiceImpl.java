@@ -103,10 +103,13 @@ public class UsuarioServiceImpl implements UsuarioService {
     
     }
     
-    @Override
+  @Override
     public Usuario desactivarUsuario(Long id){
         Usuario usuario = obtenerId(id);
-        usuario.setActivo(false);
+        
+        // INTERRUPTOR: Si es true -> false. Si es false -> true.
+        usuario.setActivo(!usuario.getActivo()); 
+        
         return usuarioRepositories.save(usuario);
     }
 

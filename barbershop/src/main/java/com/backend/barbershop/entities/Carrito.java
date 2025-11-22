@@ -3,7 +3,10 @@ package com.backend.barbershop.entities;
 import jakarta.persistence.*;
 import lombok.Data; 
 import lombok.NoArgsConstructor;
-import java.util.Set; 
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.util.HashSet; // Necesario para inicializar Set
 import java.math.BigDecimal; 
 
@@ -11,6 +14,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @Entity
 @Table(name = "carritos")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Carrito {
 
     @Id

@@ -63,10 +63,21 @@ public class ProductoServiceImpl implements ProductoService {
         return productoRepositories.save(existente); // Guarda y retorna el producto actualizado
     }
 
-    @Override
-    public Producto desactivarProducto(Long id) { // Nuevo metodo para desactivar un producto
-        Producto producto = obtenerId(id);
-        producto.setActivo(false); // Desactiva el producto
+ @Override
+    public Producto desactivarProducto(Long id) {
+        // 1. Buscar el producto
+        Producto producto = productoRepositories.findById(id) // O productoRepository según tu nombre
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+        
+        // 2. EL FIX: INTERRUPTOR (Toggle)
+        // Si está true lo vuelve false. Si está false lo vuelve true.
+        if (producto.getActivo() == null) {
+            producto.setActivo(true); // Por si viene nulo, lo activamos
+        } else {
+            producto.setActivo(!producto.getActivo());
+        }
+        
+        // 3. Guardar cambios
         return productoRepositories.save(producto);
     }
 }

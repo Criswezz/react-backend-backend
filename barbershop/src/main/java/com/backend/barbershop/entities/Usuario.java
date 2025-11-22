@@ -13,6 +13,10 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 
 import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,6 +25,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Usuario {
 
     @Id
@@ -37,6 +42,7 @@ public class Usuario {
     private Date createdAt;
 
     @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)   // Cascade.ALL asegura que si se elimina el Usuario, el Carrito asociado también se elimine.
+    @JsonIgnore  // <--- AGREGA ESTO AQUÍ
     private Carrito carrito;
 
     // Método que se ejecuta JUSTO antes de que la entidad se guarde por primera vez

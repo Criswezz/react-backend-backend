@@ -9,6 +9,9 @@ import lombok.EqualsAndHashCode; // Importa
 import lombok.ToString; // Importa
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 // --- REEMPLAZA @Data POR ESTO ---
 @Getter
 @Setter
@@ -18,6 +21,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "items_carrito")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class ItemCarrito {
 
     @Id
@@ -27,6 +31,7 @@ public class ItemCarrito {
     // Relación Muchos a Uno con Carrito (Lado Dueño: contiene la clave foránea)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "carrito_id", nullable = false)
+    @JsonIgnore  // <--- IMPORTANTE: Corta el bucle aquí también
     private Carrito carrito; 
 
    

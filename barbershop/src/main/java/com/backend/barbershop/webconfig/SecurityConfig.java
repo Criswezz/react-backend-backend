@@ -42,11 +42,13 @@ public class SecurityConfig {
                 // Permitir OPTIONS para que React pregunte antes de entrar
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 
+// Esta es la línea importante que habilita tu AuthController
                 .requestMatchers("/api/auth/**").permitAll() 
+    
                 .requestMatchers("/api/public/**").permitAll()
 
-                // Opción A: Permitir solo el login
-                .requestMatchers("/api/usuarios/**").permitAll()
+                .requestMatchers("/uploads/**").permitAll()
+                .requestMatchers("/error").permitAll()
 
                 .anyRequest().authenticated()
             )
