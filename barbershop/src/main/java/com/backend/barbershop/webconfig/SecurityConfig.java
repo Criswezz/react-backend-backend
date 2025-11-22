@@ -49,6 +49,7 @@ public class SecurityConfig {
 
                 .requestMatchers("/uploads/**").permitAll()
                 .requestMatchers("/error").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/usuarios").permitAll()
 
                 .anyRequest().authenticated()
             )
